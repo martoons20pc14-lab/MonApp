@@ -4,7 +4,7 @@
  * Sin conexión bancaria ni transacciones reales.
  */
 
-const STORAGE_KEY = "monapp_sim_state_v1";
+const STORAGE_KEY = "monapp_sim_state_v2";
 
 const DEFAULT_STATE = {
   user: {
