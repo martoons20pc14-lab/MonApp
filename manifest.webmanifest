@@ -2,7 +2,7 @@
 {
   "name": "MonApp",
   "short_name": "MonApp",
-  "description": "Mi aplicación personal para Android",
+  "description": "Mi aplicación personal para Android.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
