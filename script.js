@@ -8,10 +8,10 @@ const STORAGE_KEY = "monapp_sim_state_v1";
 
 const DEFAULT_STATE = {
   user: {
-    name: "Camila Rojas",
-    phone: "3000000000",
-    pin: "1234",
-    initialBalance: 1250000
+    name: "Martin Romero",
+    phone: "3213640731",
+    pin: "1411",
+    initialBalance: 200000
   },
   settings: {
     hideBalance: false,
@@ -19,21 +19,21 @@ const DEFAULT_STATE = {
     notificationsEnabled: true,
     darkMode: false
   },
-  balance: 1250000,
+  balance: 200000,
   pockets: [
-    { id: "pkt_1", name: "Viaje Cartagena", goal: 800000, saved: 250000 },
-    { id: "pkt_2", name: "Fondo Emergencia", goal: 500000, saved: 150000 }
+    { id: "pkt_1", name: "Viaje Pasto", goal: 800000, saved: 250000 },
+    { id: "pkt_2", name: "Fondo Ahorro", goal: 500000, saved: 150000 }
   ],
   contacts: [
-    { id: "cnt_1", name: "Mateo Gómez", phone: "3100001122" },
-    { id: "cnt_2", name: "Laura Méndez", phone: "3200003344" },
-    { id: "cnt_3", name: "Andrés Silva", phone: "3150005566" }
+    { id: "cnt_1", name: "Mami", phone: "3226564902" },
+    { id: "cnt_2", name: "Thomas M Amigo", phone: "3229459041" },
+    { id: "cnt_3", name: "Liam Primo 😎", phone: "3208049108" }
   ],
   notifications: [
     {
       id: "ntf_1",
-      title: "Bienvenido a MonApp Simulador",
-      body: "Todos los saldos y movimientos son ficticios para fines educativos.",
+      title: "Hola Martin",
+      body: "Maneja tu plata a tu estilo",
       time: "Hoy"
     }
   ],
