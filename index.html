@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+  <link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#6750a4">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MonApp — Billetera Digital (Simulador Educativo)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Aviso permanente discreto -->
+  <div class="sim-banner" role="status">
+    <span>SIMULACIÓN — DINERO FICTICIO</span>
+    <span class="sim-tag">ENTORNO EDUCATIVO</span>
+  </div>
+
+  <!-- Pantalla de bienvenida / bloqueo por PIN -->
+  <section id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="brand-mark">
+        <div class="brand-logo">M</div>
+        <div>
+          <h1>MonApp</h1>
+          <p class="muted-text">Billetera digital • Simulador</p>
+        </div>
+      </div>
+
+      <div class="lock-user-box">
+        <span class="badge-sim">DEMO OFFLINE</span>
+        <h2 id="lockGreeting">Hola, Usuario</h2>
+        <p class="muted-text">Ingresa tu PIN ficticio de 4 dígitos para entrar</p>
+      </div>
+
+      <div class="pin-dots" id="pinDots" aria-label="PIN ingresado">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p id="pinError" class="error-msg" aria-live="polite"></p>
+
+      <div class="keypad" id="pinKeypad">
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" data-action="hint" class="key-secondary">PIN?</button>
+        <button type="button" data-key="0">0</button>
+        <button type="button" data-action="back" class="key-secondary">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenedor principal de la app -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Encabezado superior -->
+    <header class="top-header">
+      <div class="user-profile-pill" id="btnOpenProfile">
+        <div class="avatar" id="headerAvatar">C</div>
+        <div class="greeting-wrap">
+          <span class="greeting-small" id="greetingLabel">Hola,</span>
+          <strong class="user-name" id="headerUserName">Camila Rojas</strong>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btnNotifications" title="Notificaciones internas" aria-label="Notificaciones">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notif-dot" id="notifDot"></span>
+        </button>
+        <button type="button" class="icon-btn" id="btnThemeToggle" title="Cambiar modo oscuro/claro" aria-label="Tema">
+          <svg id="themeIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnLockApp" title="Bloquear sesión" aria-label="Bloquear">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Área dinámica de vistas -->
+    <main class="main-content" id="mainContent">
+      <!-- VISTA 1: INICIO -->
+      <section id="view-home" class="view active">
+        <!-- Tarjeta de saldo principal -->
+        <div class="balance-card">
+          <div class="balance-card-top">
+            <div>
+              <span class="balance-label">Disponible en MonApp</span>
+              <div class="balance-amount-row">
+                <h2 id="mainBalanceDisplay">$ 1.250.000</h2>
+                <button type="button" class="eye-btn" id="btnToggleBalance" aria-label="Ocultar o mostrar saldo">
+                  <svg id="eyeIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <span class="card-chip">SIMULADOR</span>
+          </div>
+
+          <div class="balance-card-bottom">
+            <div class="sub-balance">
+              <span>Total en Bolsillos:</span>
+              <strong id="pocketsTotalDisplay">$ 0</strong>
+            </div>
+            <div class="sub-balance">
+              <span>Cuenta ficticia:</span>
+              <strong id="cardPhoneDisplay">300 000 0000</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos (8 requeridos) -->
+        <div class="section-header">
+          <h3>Accesos rápidos</h3>
+          <span class="muted-small">Operaciones ficticias</span>
+        </div>
+
+        <div class="quick-grid">
+          <button type="button" class="quick-item" data-nav="send">
+            <div class="quick-icon magenta-bg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </div>
+            <span>Enviar plata</span>
+          </button>
+
+          <button type="button" class="quick-item" data-nav="receive">
+            <div class="quick-icon teal-bg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 3v12"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <path d="M5 21h14"></path>
+              </svg>
+            </div>
+            <span>Recibir plata</span>
+          </button>
+
+          <button type="button" class="quick-item" data-nav="withdraw">
+            <div class="quick-icon dark-bg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <circle cx="12" cy="12" r="2"></circle>
+                <path d="M6 12h.01M18 12h.01"></path>
+              </svg>
+            </div>
+            <span>Sacar plata</span>
+          </button>
+
+          <button type="button" class="quick-item" data-nav="topup">
+            <div class="quick-icon purple-bg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <span>Recargar</span>
+          </button>
+
+          <button type="button" class="quick-item" data-nav="pay">
+            <div class="quick-icon magenta-bg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </div>
+            <span>Pagar</span>
+          </button>
+
+          <button type="button" class="quick-item" data-nav="history">
+            <div class="quick-icon dark-bg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </div>
+            <span>Ver movimientos</span>
+          </button>
+
+          <button type="button" class="quick-item" data-nav="pockets">
+            <div class="quick-icon teal-bg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+              </svg>
+            </div>
+            <span>Bolsillos</span>
+          </button>
+
+          <button type="button" class="quick-item" data-nav="services">
+            <div class="quick-icon purple-bg">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </div>
+            <span>Servicios</span>
+          </button>
+        </div>
+
+        <!-- Favoritos rápidos -->
+        <div class="section-header">
+          <h3>Contactos favoritos</h3>
+          <button type="button" class="link-btn" id="btnAddContactQuick">+ Agregar</button>
+        </div>
+        <div class="contacts-strip" id="homeFavoritesList"></div>
+
+        <!-- Movimientos recientes -->
+        <div class="section-header">
+          <h3>Movimientos recientes</h3>
+          <button type="button" class="link-btn" data-nav="history">Ver todos</button>
+        </div>
+        <div class="tx-list" id="homeRecentTxList"></div>
+      </section>
+
+      <!-- VISTA 2: ENVIAR PLATA -->
+      <section id="view-send" class="view">
+        <div class="view-topbar">
+          <button type="button" class="back-btn" data-nav="home">←</button>
+          <h2>Enviar plata</h2>
+          <span class="pill-tag">Ficticio</span>
+        </div>
+
+        <div class="card-box">
+          <p class="muted-small">Contactos frecuentes</p>
+          <div class="contacts-strip" id="sendContactsStrip"></div>
+
+          <form id="sendForm" class="form-stack" novalidate>
+            <div class="form-group">
+              <label for="sendPhone">Número de celular ficticio (10 dígitos)</label>
+              <input type="tel" id="sendPhone" maxlength="10" placeholder="Ej: 3100001122" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sendName">Nombre del destinatario</label>
+              <input type="text" id="sendName" placeholder="Ej: Mateo Gómez" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sendAmount">¿Cuánta plata vas a enviar? (COP)</label>
+              <input type="number" id="sendAmount" min="100" step="100" placeholder="0" required />
+              <div class="quick-amounts" data-target="sendAmount">
+                <button type="button" data-val="10000">$10.000</button>
+                <button type="button" data-val="20000">$20.000</button>
+                <button type="button" data-val="50000">$50.000</button>
+                <button type="button" data-val="100000">$100.000</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="sendNote">Mensaje o nota (opcional)</label>
+              <input type="text" id="sendNote" maxlength="60" placeholder="Ej: Almuerzo, cuota, regalo..." />
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="sendSaveFavorite" />
+              <span>Guardar contacto en favoritos</span>
+            </label>
+
+            <p id="sendError" class="error-msg"></p>
+            <button type="submit" class="btn-primary">Continuar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VISTA 3: RECIBIR PLATA -->
+      <section id="view-receive" class="view">
+        <div class="view-topbar">
+          <button type="button" class="back-btn" data-nav="home">←</button>
+          <h2>Recibir plata</h2>
+          <span class="pill-tag">QR Local</span>
+        </div>
+
+        <div class="card-box center-box">
+          <span class="badge-sim">CÓDIGO QR DE SIMULACIÓN</span>
+          <h3 id="receiveUserName">Camila Rojas</h3>
+          <div class="copy-pill">
+            <span id="receivePhoneText">300 000 0000</span>
+            <button type="button" id="btnCopyPhone" class="btn-small">Copiar</button>
+          </div>
+          <div class="qr-frame">
+            <canvas id="receiveQrCanvas" width="190" height="190"></canvas>
+            <small class="qr-watermark">SIMULACIÓN • MONAPP</small>
+          </div>
+          <p class="muted-small">Muestra este QR ficticio o usa el formulario inferior para simular un ingreso.</p>
+        </div>
+
+        <div class="card-box">
+          <h3>Simular ingreso de dinero</h3>
+          <form id="receiveForm" class="form-stack" novalidate>
+            <div class="form-group">
+              <label for="receiveSender">Nombre del remitente ficticio</label>
+              <input type="text" id="receiveSender" placeholder="Ej: Laura Méndez" required />
+            </div>
+            <div class="form-group">
+              <label for="receiveAmount">Monto a recibir (COP)</label>
+              <input type="number" id="receiveAmount" min="100" step="100" placeholder="50000" required />
+              <div class="quick-amounts" data-target="receiveAmount">
+                <button type="button" data-val="20000">$20.000</button>
+                <button type="button" data-val="50000">$50.000</button>
+                <button type="button" data-val="150000">$150.000</button>
+                <button type="button" data-val="500000">$500.000</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="receiveConcept">Concepto (opcional)</label>
+              <input type="text" id="receiveConcept" placeholder="Ej: Pago de diseño" />
+            </div>
+            <p id="receiveError" class="error-msg"></p>
+            <button type="submit" class="btn-primary">Recibir dinero ficticio</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VISTA 4: SACAR PLATA -->
+      <section id="view-withdraw" class="view">
+        <div class="view-topbar">
+          <button type="button" class="back-btn" data-nav="home">←</button>
+          <h2>Sacar plata</h2>
+          <span class="pill-tag">Retiro</span>
+        </div>
+
+        <div class="card-box">
+          <form id="withdrawForm" class="form-stack" novalidate>
+            <div class="form-group">
+              <label for="withdrawPoint">Punto de retiro ficticio</label>
+              <select id="withdrawPoint">
+                <option value="Cajero Red Simulada">Cajero Red Simulada (Sin costo)</option>
+                <option value="Corresponsal Punto Express">Corresponsal Punto Express</option>
+                <option value="Cajero Centro Comercial Demo">Cajero Centro Comercial Demo</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="withdrawAmount">Monto a retirar (múltiplos de $10.000)</label>
+              <input type="number" id="withdrawAmount" min="10000" step="10000" placeholder="50000" required />
+              <div class="quick-amounts" data-target="withdrawAmount">
+                <button type="button" data-val="20000">$20.000</button>
+                <button type="button" data-val="50000">$50.000</button>
+                <button type="button" data-val="100000">$100.000</button>
+                <button type="button" data-val="200000">$200.000</button>
+              </div>
+            </div>
+
+            <div class="info-callout">
+              <strong>Instrucciones de simulación:</strong>
+              <p>Al confirmar se generará un código ficticio de 6 dígitos válido dentro de este simulador.</p>
+            </div>
+
+            <p id="withdrawError" class="error-msg"></p>
+            <button type="submit" class="btn-primary">Generar código y retirar</button>
+          </form>
+        </div>
+
+        <div id="withdrawCodeBox" class="card-box hidden">
+          <span class="badge-sim">CÓDIGO DE RETIRO SIMULADO</span>
+          <div class="otp-display" id="withdrawOtpCode">000 000</div>
+          <p class="muted-small" id="withdrawOtpMeta">Punto: Cajero Red Simulada • Monto: $0</p>
+        </div>
+      </section>
+
+      <!-- VISTA 5: RECARGAS -->
+      <section id="view-topup" class="view">
+        <div class="view-topbar">
+          <button type="button" class="back-btn" data-nav="home">←</button>
+          <h2>Recargas celular</h2>
+          <span class="pill-tag">Operadores</span>
+        </div>
+
+        <div class="card-box">
+          <form id="topupForm" class="form-stack" novalidate>
+            <div class="form-group">
+              <label>Selecciona operador ficticio</label>
+              <div class="operator-grid" id="operatorGrid">
+                <button type="button" class="op-btn active" data-op="Claro Sim">Claro</button>
+                <button type="button" class="op-btn" data-op="Movistar Sim">Movistar</button>
+                <button type="button" class="op-btn" data-op="Tigo Sim">Tigo</button>
+                <button type="button" class="op-btn" data-op="WOM Sim">WOM</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="topupPhone">Número de celular (10 dígitos)</label>
+              <input type="tel" id="topupPhone" maxlength="10" placeholder="3001234567" required />
+            </div>
+
+            <div class="form-group">
+              <label for="topupAmount">Valor de la recarga (COP)</label>
+              <input type="number" id="topupAmount" min="1000" step="1000" value="10000" required />
+              <div class="quick-amounts" data-target="topupAmount">
+                <button type="button" data-val="5000">$5.000</button>
+                <button type="button" data-val="10000">$10.000</button>
+                <button type="button" data-val="20000">$20.000</button>
+                <button type="button" data-val="30000">$30.000</button>
+              </div>
+            </div>
+
+            <p id="topupError" class="error-msg"></p>
+            <button type="submit" class="btn-primary">Continuar con recarga</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VISTA 6: PAGOS -->
+      <section id="view-pay" class="view">
+        <div class="view-topbar">
+          <button type="button" class="back-btn" data-nav="home">←</button>
+          <h2>Pagos</h2>
+          <span class="pill-tag">Comercios y QR</span>
+        </div>
+
+        <div class="tabs-row" id="payModeTabs">
+          <button type="button" class="tab-btn active" data-mode="comercio">Comercio</button>
+          <button type="button" class="tab-btn" data-mode="qr">QR Ficticio</button>
+          <button type="button" class="tab-btn" data-mode="contacto">Contacto</button>
+        </div>
+
+        <div class="card-box">
+          <div id="payQrSimulator" class="qr-scan-box hidden">
+            <div class="scanner-frame">
+              <div class="scan-line"></div>
+              <span>LECTOR QR SIMULADO</span>
+            </div>
+            <button type="button" id="btnSimulateScanQr" class="btn-secondary">Simular escaneo de comercio</button>
+          </div>
+
+          <form id="payForm" class="form-stack" novalidate>
+            <div class="form-group">
+              <label for="payTargetName" id="payTargetLabel">Nombre del comercio ficticio</label>
+              <input type="text" id="payTargetName" placeholder="Ej: Supermercado El Ahorro Demo" required />
+            </div>
+
+            <div class="form-group">
+              <label for="payReference">Referencia / Factura ficticia</label>
+              <input type="text" id="payReference" placeholder="Ej: FAC-884920" required />
+            </div>
+
+            <div class="form-group">
+              <label for="payAmount">Valor a pagar (COP)</label>
+              <input type="number" id="payAmount" min="100" step="100" placeholder="35000" required />
+            </div>
+
+            <p id="payError" class="error-msg"></p>
+            <button type="submit" class="btn-primary">Confirmar pago</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VISTA 7: BOLSILLOS -->
+      <section id="view-pockets" class="view">
+        <div class="view-topbar">
+          <button type="button" class="back-btn" data-nav="home">←</button>
+          <h2>Bolsillos</h2>
+          <button type="button" class="btn-small" id="btnOpenNewPocket">+ Crear</button>
+        </div>
+
+        <div class="summary-strip">
+          <span>Total guardado en bolsillos:</span>
+          <strong id="pocketsBannerTotal">$ 0</strong>
+        </div>
+
+        <div id="pocketsList" class="pockets-grid"></div>
+      </section>
+
+      <!-- VISTA 8: SERVICIOS -->
+      <section id="view-services" class="view">
+        <div class="view-topbar">
+          <button type="button" class="back-btn" data-nav="home">←</button>
+          <h2>Servicios públicos</h2>
+          <span class="pill-tag">Facturas</span>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <button type="button" class="service-tile" data-service="Agua">
+            <span class="srv-icon">💧</span>
+            <strong>Agua</strong>
+            <small>Acueducto Sim</small>
+          </button>
+          <button type="button" class="service-tile" data-service="Energía">
+            <span class="srv-icon">⚡</span>
+            <strong>Energía</strong>
+            <small>Codensa/EPM Sim</small>
+          </button>
+          <button type="button" class="service-tile" data-service="Gas">
+            <span class="srv-icon">🔥</span>
+            <strong>Gas</strong>
+            <small>Gas Natural Sim</small>
+          </button>
+          <button type="button" class="service-tile" data-service="Internet">
+            <span class="srv-icon">🌐</span>
+            <strong>Internet</strong>
+            <small>Fibra Hogar Sim</small>
+          </button>
+          <button type="button" class="service-tile" data-service="Telefonía">
+            <span class="srv-icon">📞</span>
+            <strong>Telefonía</strong>
+            <small>Plan Móvil Sim</small>
+          </button>
+          <button type="button" class="service-tile" data-service="Televisión">
+            <span class="srv-icon">📺</span>
+            <strong>Televisión</strong>
+            <small>TV HD Sim</small>
+          </button>
+          <button type="button" class="service-tile" data-service="Otros servicios">
+            <span class="srv-icon">🧾</span>
+            <strong>Otros</strong>
+            <small>Administración / Imp.</small>
+          </button>
+        </div>
+
+        <div class="card-box" id="serviceFormCard">
+          <h3 id="selectedServiceTitle">Pagar servicio: Agua</h3>
+          <form id="servicePayForm" class="form-stack" novalidate>
+            <input type="hidden" id="serviceCategoryInput" value="Agua" />
+            <div class="form-group">
+              <label for="serviceRef">Número de referencia o contrato ficticio</label>
+              <input type="text" id="serviceRef" placeholder="Ej: 90128374" required />
+            </div>
+            <div class="form-group">
+              <label for="serviceAmount">Valor factura (COP)</label>
+              <input type="number" id="serviceAmount" min="1000" step="100" placeholder="65000" required />
+            </div>
+            <p id="serviceError" class="error-msg"></p>
+            <button type="submit" class="btn-primary">Pagar factura ficticia</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VISTA 9: MOVIMIENTOS / HISTORIAL -->
+      <section id="view-history" class="view">
+        <div class="view-topbar">
+          <button type="button" class="back-btn" data-nav="home">←</button>
+          <h2>Movimientos</h2>
+          <button type="button" class="btn-small" id="btnExportCsv">CSV</button>
+        </div>
+
+        <div class="filters-box">
+          <input type="search" id="historySearch" placeholder="Buscar por nombre, nota o referencia..." />
+          <div class="filter-row">
+            <select id="historyTypeFilter">
+              <option value="all">Todos los tipos</option>
+              <option value="ingreso">Ingresos (+)</option>
+              <option value="egreso">Egresos (-)</option>
+            </select>
+            <select id="historyDateFilter">
+              <option value="all">Todas las fechas</option>
+              <option value="today">Hoy</option>
+              <option value="7days">Últimos 7 días</option>
+              <option value="30days">Últimos 30 días</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tx-list" id="fullHistoryList"></div>
+      </section>
+
+      <!-- VISTA 10: TARJETAS Y OPCIONES / PERFIL -->
+      <section id="view-profile" class="view">
+        <div class="view-topbar">
+          <button type="button" class="back-btn" data-nav="home">←</button>
+          <h2>Tu perfil y ajustes</h2>
+          <span class="pill-tag">Config</span>
+        </div>
+
+        <!-- Tarjeta Virtual Simulada -->
+        <div class="virtual-card">
+          <div class="vcard-top">
+            <span>Tarjeta Virtual MonApp</span>
+            <span class="badge-sim">FICTICIA</span>
+          </div>
+          <div class="vcard-number" id="virtualCardNumber">4532 •••• •••• 8910</div>
+          <div class="vcard-bottom">
+            <div>
+              <small>TITULAR</small>
+              <strong id="virtualCardHolder">CAMILA ROJAS</strong>
+            </div>
+            <div>
+              <small>EXPIRA</small>
+              <strong>12/29</strong>
+            </div>
+            <button type="button" id="btnToggleCardDetails" class="btn-small">Ver datos</button>
+          </div>
+        </div>
+
+        <!-- Datos de usuario -->
+        <div class="card-box">
+          <h3>Datos del usuario simulado</h3>
+          <form id="profileForm" class="form-stack">
+            <div class="form-group">
+              <label for="cfgUserName">Nombre completo</label>
+              <input type="text" id="cfgUserName" required />
+            </div>
+            <div class="form-group">
+              <label for="cfgUserPhone">Número de celular ficticio</label>
+              <input type="tel" id="cfgUserPhone" maxlength="10" required />
+            </div>
+            <div class="form-group">
+              <label for="cfgInitialBalance">Saldo inicial configurable (COP)</label>
+              <input type="number" id="cfgInitialBalance" min="0" step="1000" required />
+            </div>
+            <button type="submit" class="btn-primary">Guardar datos</button>
+          </form>
+        </div>
+
+        <!-- Seguridad simulada -->
+        <div class="card-box">
+          <h3>Seguridad simulada y privacidad</h3>
+          <form id="pinChangeForm" class="form-stack">
+            <div class="form-group">
+              <label for="cfgNewPin">Nuevo PIN ficticio (4 dígitos)</label>
+              <input type="password" id="cfgNewPin" maxlength="4" pattern="[0-9]{4}" placeholder="Ej: 1234" required />
+            </div>
+            <button type="submit" class="btn-secondary">Cambiar PIN</button>
+          </form>
+
+          <div class="toggle-list">
+            <label class="switch-row">
+              <span>Ocultar saldo al iniciar</span>
+              <input type="checkbox" id="cfgHideOnStart" />
+            </label>
+            <label class="switch-row">
+              <span>Notificaciones internas</span>
+              <input type="checkbox" id="cfgEnableNotifs" checked />
+            </label>
+            <label class="switch-row">
+              <span>Modo oscuro</span>
+              <input type="checkbox" id="cfgDarkMode" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Ayuda y reinicio -->
+        <div class="card-box">
+          <h3>Centro de ayuda y simulación</h3>
+          <p class="muted-small">MonApp es una aplicación web educativa sin conexión bancaria real. Todos los saldos y comprobantes son ficticios.</p>
+          <div class="btn-group-col">
+            <button type="button" id="btnHelpModal" class="btn-secondary">Guía rápida del simulador</button>
+            <button type="button" id="btnResetSimulation" class="btn-warning">Reiniciar simulación (valores iniciales)</button>
+            <button type="button" id="btnWipeAllData" class="btn-danger">Borrar todos los datos locales</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Barra de navegación inferior -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-btn active" data-nav="home">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Inicio</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-nav="history">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <span>Movimientos</span>
+      </button>
+
+      <button type="button" class="nav-btn nav-center-action" data-nav="send" aria-label="Enviar plata">
+        <div class="center-fab">$</div>
+        <span>Enviar</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-nav="pockets">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+          <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+        </svg>
+        <span>Bolsillos</span>
+      </button>
+
+      <button type="button" class="nav-btn" data-nav="profile">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Más</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL GENÉRICO (Confirmación, Comprobante, Bolsillos, Detalles, Notificaciones) -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet" id="modalContent"></div>
+  </div>
+
+  <!-- NOTIFICACIÓN INTERNA FLOTANTE (TOAST) -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
