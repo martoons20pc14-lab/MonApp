@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
   <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#6750a4">
+<meta name="theme-color" content="#e5007d">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MonApp — Usa tu dinero sin cuota de manejo desde tu celu</title>
+  <title>MonApp — Tu billetera digital</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -22,7 +22,7 @@
       </div>
 
       <div class="lock-user-box">
-        <span class="badge-sim">DINERO DIGITAL</span>
+        <span class="badge-sim">MODO DEMOSTRACIÓN</span>
         <h2 id="lockGreeting">Hola, Usuario</h2>
         <p class="muted-text">Escribe tu clave</p>
       </div>
@@ -91,7 +91,7 @@
         <div class="balance-card">
           <div class="balance-card-top">
             <div>
-              <span class="balance-label">Disponible en MonApp</span>
+              <span class="balance-label">Saldo disponible en MonApp</span>
               <div class="balance-amount-row">
                 <h2 id="mainBalanceDisplay">$ 1.250.000</h2>
                 <button type="button" class="eye-btn" id="btnToggleBalance" aria-label="Ocultar o mostrar saldo">
@@ -102,7 +102,7 @@
                 </button>
               </div>
             </div>
-            <span class="card-chip">OFFLINE</span>
+            <span class="card-chip">DEMO</span>
           </div>
 
           <div class="balance-card-bottom">
@@ -285,7 +285,7 @@
         </div>
 
         <div class="card-box center-box">
-          <span class="badge-sim">CÓDIGO QR</span>
+          <span class="badge-sim">QR DE DEMOSTRACIÓN</span>
           <h3 id="receiveUserName">Martin Romero</h3>
           <div class="copy-pill">
             <span id="receivePhoneText">300 000 0000</span>
@@ -294,11 +294,11 @@
           <div class="qr-frame">
             <canvas id="receiveQrCanvas" width="190" height="190"></canvas>
           </div>
-          <p class="muted-small">Muestra este QR o usa el formulario inferior para el ingreso.</p>
+          <p class="muted-small">QR de demostración: no recibe pagos reales. Puedes probar el flujo desde el formulario.</p>
         </div>
 
         <div class="card-box">
-          <h3>Ingresar dinero</h3>
+          <h3>Registrar ingreso de prueba</h3>
           <form id="receiveForm" class="form-stack" novalidate>
             <div class="form-group">
               <label for="receiveSender">Nombre del remitente</label>
@@ -319,7 +319,7 @@
               <input type="text" id="receiveConcept" placeholder="Ej: Pago de diseño" />
             </div>
             <p id="receiveError" class="error-msg"></p>
-            <button type="submit" class="btn-primary">Recibir dinero</button>
+            <button type="submit" class="btn-primary">Registrar ingreso de prueba</button>
           </form>
         </div>
       </section>
@@ -355,12 +355,12 @@
             </div>
 
             <div class="info-callout">
-              <strong>Instrucciones de retiro:</strong>
-              <p>Al confirmar se generará tu codigo para sacar plata</p>
+              <strong>Retiro de demostración:</strong>
+              <p>Al continuar se mostrará un código de prueba. No permite retirar dinero real.</p>
             </div>
 
             <p id="withdrawError" class="error-msg"></p>
-            <button type="submit" class="btn-primary">Generar código y retirar</button>
+            <button type="submit" class="btn-primary">Generar código de prueba</button>
           </form>
         </div>
 
@@ -434,7 +434,7 @@
               <div class="scan-line"></div>
               <span>Escanea el código QR</span>
             </div>
-            <button type="button" id="btnSimulateScanQr" class="btn-secondary">Simular escaneo de comercio</button>
+            <button type="button" id="btnSimulateScanQr" class="btn-secondary">Probar escaneo de QR</button>
           </div>
 
           <form id="payForm" class="form-stack" novalidate>
@@ -487,32 +487,32 @@
           <button type="button" class="service-tile" data-service="Agua">
             <span class="srv-icon">💧</span>
             <strong>Agua</strong>
-            <small>Acueducto Sim</small>
+            <small>Servicio de demostración</small>
           </button>
           <button type="button" class="service-tile" data-service="Energía">
             <span class="srv-icon">⚡</span>
             <strong>Energía</strong>
-            <small>Codensa/EPM Sim</small>
+            <small>Servicio de demostración</small>
           </button>
           <button type="button" class="service-tile" data-service="Gas">
             <span class="srv-icon">🔥</span>
             <strong>Gas</strong>
-            <small>Gas Natural Sim</small>
+            <small>Servicio de demostración</small>
           </button>
           <button type="button" class="service-tile" data-service="Internet">
             <span class="srv-icon">🌐</span>
             <strong>Internet</strong>
-            <small>Fibra Hogar Sim</small>
+            <small>Servicio de demostración</small>
           </button>
           <button type="button" class="service-tile" data-service="Telefonía">
             <span class="srv-icon">📞</span>
             <strong>Telefonía</strong>
-            <small>Plan Móvil Sim</small>
+            <small>Servicio de demostración</small>
           </button>
           <button type="button" class="service-tile" data-service="Televisión">
             <span class="srv-icon">📺</span>
             <strong>Televisión</strong>
-            <small>TV HD Sim</small>
+            <small>Servicio de demostración</small>
           </button>
           <button type="button" class="service-tile" data-service="Otros servicios">
             <span class="srv-icon">🧾</span>
@@ -576,10 +576,10 @@
           <span class="pill-tag">Config</span>
         </div>
 
-        <!-- Tarjeta Virtual Simulada -->
+        <!-- Tarjeta visual de demostración -->
         <div class="virtual-card">
           <div class="vcard-top">
-            <span>Tarjeta Virtual MonApp</span>>
+            <span>Tarjeta MonApp (demostración)</span>
           </div>
           <div class="vcard-number" id="virtualCardNumber">4532 •••• •••• 8910</div>
           <div class="vcard-bottom">
@@ -615,7 +615,7 @@
           </form>
         </div>
 
-        <!-- Seguridad simulada -->
+        <!-- Seguridad local de demostración -->
         <div class="card-box">
           <h3>Seguridad y privacidad</h3>
           <form id="pinChangeForm" class="form-stack">
@@ -645,10 +645,10 @@
         <!-- Ayuda y reinicio -->
         <div class="card-box">
           <h3>Centro de ayuda</h3>
-          <p class="muted-small">MonApp es una aplicación de servicio de billetera digital, controla tu saldo y tus ingresos por medio de esta aplicación.</p>
+          <p class="muted-small">MonApp es una billetera digital de demostración para practicar la gestión de saldos y movimientos locales. No está conectada a bancos ni procesa dinero real.</p>
           <div class="btn-group-col">
-            <button type="button" id="btnHelpModal" class="btn-secondary">Guía rápida del billetera</button>
-            <button type="button" id="btnResetSimulation" class="btn-warning">Reiniciar billetera (valores iniciales)</button>
+            <button type="button" id="btnHelpModal" class="btn-secondary">Guía rápida de MonApp</button>
+            <button type="button" id="btnResetSimulation" class="btn-warning">Restablecer datos de demostración</button>
             <button type="button" id="btnWipeAllData" class="btn-danger">Borrar todos los datos locales</button>
           </div>
         </div>
