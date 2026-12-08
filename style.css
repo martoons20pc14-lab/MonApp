@@ -1,17 +1,17 @@
 :root {
-  --bg-page: #fbf7fb;
+  --bg-page: #f7f5fa;
   --bg-surface: #ffffff;
-  --bg-surface-alt: #f3ebf3;
-  --text-main: #200020;
-  --text-muted: #6e5a6e;
-  --brand-dark: #200020;
-  --brand-magenta: #da0081;
-  --brand-magenta-hover: #b8006d;
-  --brand-teal: #00c4b3;
-  --brand-purple: #6c1d5f;
-  --success: #00b37e;
-  --danger: #e02424;
-  --border-color: #e8dce8;
+  --bg-surface-alt: #f0edf5;
+  --text-main: #21113f;
+  --text-muted: #71687f;
+  --brand-dark: #21113f;
+  --brand-magenta: #e5007d;
+  --brand-magenta-hover: #c9006d;
+  --brand-teal: #00cbb4;
+  --brand-purple: #64205f;
+  --success: #079b72;
+  --danger: #d92d45;
+  --border-color: #e5deeb;
   --shadow-sm: 0 4px 14px rgba(32, 0, 32, 0.06);
   --shadow-md: 0 10px 28px rgba(32, 0, 32, 0.12);
   --radius-lg: 20px;
@@ -20,13 +20,13 @@
 }
 
 body.dark-mode {
-  --bg-page: #140014;
-  --bg-surface: #200020;
-  --bg-surface-alt: #2e082e;
-  --text-main: #fbf7fb;
-  --text-muted: #b8a3b8;
-  --brand-dark: #fbf7fb;
-  --border-color: #3d143d;
+  --bg-page: #120d24;
+  --bg-surface: #21113f;
+  --bg-surface-alt: #28203b;
+  --text-main: #f7f5fa;
+  --text-muted: #c4bbd0;
+  --brand-dark: #f7f5fa;
+  --border-color: #40304f;
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
@@ -53,10 +53,10 @@ body {
   display: none !important;
 }
 
-/* Aviso permanente discreto */
+/* Aviso informativo superior */
 .sim-banner {
   width: 100%;
-  background: #200020;
+  background: #21113f;
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
@@ -79,7 +79,7 @@ body {
   font-size: 10px;
 }
 
-/* Pantalla de Bloqueo / Bienvenida */
+/* Pantalla de bloqueo y bienvenida */
 .lock-screen {
   width: 100%;
   max-width: 460px;
@@ -113,7 +113,7 @@ body {
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--brand-magenta), #ff2a9d);
+  background: linear-gradient(135deg, var(--brand-magenta), #ff43aa);
   color: #fff;
   font-size: 26px;
   font-weight: 900;
@@ -230,7 +230,7 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 13px;
-  background: linear-gradient(135deg, #200020, var(--brand-magenta));
+  background: linear-gradient(135deg, #21113f, var(--brand-magenta));
   color: #fff;
   font-weight: 800;
   font-size: 17px;
@@ -314,7 +314,7 @@ body {
 
 /* Tarjeta Saldo Principal */
 .balance-card {
-  background: linear-gradient(135deg, #200020 0%, #3d0436 58%, #da0081 135%);
+  background: linear-gradient(135deg, #21113f 0%, #5a174e 58%, #e5007d 135%);
   color: #ffffff;
   border-radius: var(--radius-lg);
   padding: 20px;
@@ -450,9 +450,9 @@ body {
 }
 
 .magenta-bg { background: var(--brand-magenta); }
-.teal-bg { background: #00a899; }
-.dark-bg { background: #2b0933; }
-.purple-bg { background: #6b21a8; }
+.teal-bg { background: #00a88f; }
+.dark-bg { background: #21113f; }
+.purple-bg { background: #7043b8; }
 
 .quick-item span {
   font-size: 11px;
@@ -842,7 +842,7 @@ input:focus, select:focus {
 }
 
 .qr-watermark {
-  color: #200020;
+  color: #21113f;
   font-size: 10px;
   font-weight: 800;
   margin-top: 6px;
@@ -1065,7 +1065,7 @@ input:focus, select:focus {
 
 /* Tarjeta Virtual */
 .virtual-card {
-  background: linear-gradient(135deg, #1b001d 0%, #4b0848 100%);
+  background: linear-gradient(135deg, #21113f 0%, #6a1b58 100%);
   color: #fff;
   border-radius: var(--radius-lg);
   padding: 20px;
@@ -1139,7 +1139,7 @@ input:focus, select:focus {
   width: 48px;
   height: 48px;
   border-radius: 16px;
-  background: linear-gradient(135deg, var(--brand-magenta), #ff2a9d);
+  background: linear-gradient(135deg, var(--brand-magenta), #ff43aa);
   color: #fff;
   font-size: 22px;
   font-weight: 900;
@@ -1228,7 +1228,7 @@ input:focus, select:focus {
 }
 
 .toast {
-  background: #200020;
+  background: #21113f;
   color: #fff;
   padding: 12px 16px;
   border-radius: 13px;
