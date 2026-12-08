@@ -17,12 +17,12 @@
         <div class="brand-logo">M</div>
         <div>
           <h1>MonApp</h1>
-          <p class="muted-text">Billetera digital</p>
+          <p class="muted-text">A tu ritmo</p>
         </div>
       </div>
 
       <div class="lock-user-box">
-        <span class="badge-sim">MODO DEMOSTRACIÓN</span>
+        <span class="badge-sim">TU CUENTA</span>
         <h2 id="lockGreeting">Hola, Usuario</h2>
         <p class="muted-text">Escribe tu clave</p>
       </div>
@@ -42,7 +42,7 @@
         <button type="button" data-key="7">7</button>
         <button type="button" data-key="8">8</button>
         <button type="button" data-key="9">9</button>
-        <button type="button" data-action="hint" class="key-secondary">PIN?</button>
+        <button type="button" data-action="hint" class="key-secondary">Clave</button>
         <button type="button" data-key="0">0</button>
         <button type="button" data-action="back" class="key-secondary">⌫</button>
       </div>
@@ -62,19 +62,19 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="btnNotifications" title="Notificaciones internas" aria-label="Notificaciones">
+        <button type="button" class="icon-btn" id="btnNotifications" title="Notificaciones" aria-label="Notificaciones">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
           <span class="notif-dot" id="notifDot"></span>
         </button>
-        <button type="button" class="icon-btn" id="btnThemeToggle" title="Cambiar modo oscuro/claro" aria-label="Tema">
+        <button type="button" class="icon-btn" id="btnThemeToggle" title="Cambiar tema" aria-label="Tema">
           <svg id="themeIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-        <button type="button" class="icon-btn" id="btnLockApp" title="Bloquear sesión" aria-label="Bloquear">
+        <button type="button" class="icon-btn" id="btnLockApp" title="Cerrar sesión" aria-label="Bloquear">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -91,7 +91,7 @@
         <div class="balance-card">
           <div class="balance-card-top">
             <div>
-              <span class="balance-label">Saldo disponible en MonApp</span>
+              <span class="balance-label">Disponible</span>
               <div class="balance-amount-row">
                 <h2 id="mainBalanceDisplay">$ 1.250.000</h2>
                 <button type="button" class="eye-btn" id="btnToggleBalance" aria-label="Ocultar o mostrar saldo">
@@ -102,16 +102,16 @@
                 </button>
               </div>
             </div>
-            <span class="card-chip">DEMO</span>
+            <span class="card-chip">MonApp</span>
           </div>
 
           <div class="balance-card-bottom">
             <div class="sub-balance">
-              <span>Total en Bolsillos:</span>
+              <span>Total en bolsillos:</span>
               <strong id="pocketsTotalDisplay">$ 0</strong>
             </div>
             <div class="sub-balance">
-              <span>Cuenta</span>
+              <span>N.° de cuenta</span>
               <strong id="cardPhoneDisplay">300 000 0000</strong>
             </div>
           </div>
@@ -119,8 +119,8 @@
 
         <!-- Accesos rápidos (8 requeridos) -->
         <div class="section-header">
-          <h3>Accesos rápidos</h3>
-          <span class="muted-small">Operaciones</span>
+          <h3>Servicios</h3>
+          <span class="muted-small">Hazlo fácil</span>
         </div>
 
         <div class="quick-grid">
@@ -142,7 +142,7 @@
                 <path d="M5 21h14"></path>
               </svg>
             </div>
-            <span>Recibir plata</span>
+            <span>Pedir plata</span>
           </button>
 
           <button type="button" class="quick-item" data-nav="withdraw">
@@ -163,7 +163,7 @@
                 <line x1="12" y1="18" x2="12.01" y2="18"></line>
               </svg>
             </div>
-            <span>Recargar</span>
+            <span>Recargar cel</span>
           </button>
 
           <button type="button" class="quick-item" data-nav="pay">
@@ -175,7 +175,7 @@
                 <rect x="3" y="14" width="7" height="7"></rect>
               </svg>
             </div>
-            <span>Pagar</span>
+            <span>Pagar con QR</span>
           </button>
 
           <button type="button" class="quick-item" data-nav="history">
@@ -189,7 +189,7 @@
                 <line x1="3" y1="18" x2="3.01" y2="18"></line>
               </svg>
             </div>
-            <span>Ver movimientos</span>
+            <span>Movimientos</span>
           </button>
 
           <button type="button" class="quick-item" data-nav="pockets">
@@ -208,20 +208,20 @@
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
               </svg>
             </div>
-            <span>Servicios</span>
+            <span>Pagar facturas</span>
           </button>
         </div>
 
         <!-- Favoritos rápidos -->
         <div class="section-header">
-          <h3>Contactos favoritos</h3>
-          <button type="button" class="link-btn" id="btnAddContactQuick">+ Agregar</button>
+          <h3>Tus favoritos</h3>
+          <button type="button" class="link-btn" id="btnAddContactQuick">+ Añadir</button>
         </div>
         <div class="contacts-strip" id="homeFavoritesList"></div>
 
         <!-- Movimientos recientes -->
         <div class="section-header">
-          <h3>Movimientos recientes</h3>
+          <h3>Últimos movimientos</h3>
           <button type="button" class="link-btn" data-nav="history">Ver todos</button>
         </div>
         <div class="tx-list" id="homeRecentTxList"></div>
@@ -235,22 +235,22 @@
         </div>
 
         <div class="card-box">
-          <p class="muted-small">Contactos frecuentes</p>
+          <p class="muted-small">Envía a un número MonApp o favorito</p>
           <div class="contacts-strip" id="sendContactsStrip"></div>
 
           <form id="sendForm" class="form-stack" novalidate>
             <div class="form-group">
-              <label for="sendPhone">Número de celular (10 dígitos)</label>
+              <label for="sendPhone">Número de celular</label>
               <input type="tel" id="sendPhone" maxlength="10" placeholder="Ej: 3100001122" required />
             </div>
 
             <div class="form-group">
-              <label for="sendName">Nombre del destinatario</label>
+              <label for="sendName">Nombre de quien recibe</label>
               <input type="text" id="sendName" placeholder="Ej: Mateo Gómez" required />
             </div>
 
             <div class="form-group">
-              <label for="sendAmount">¿Cuánta plata vas a enviar? (COP)</label>
+              <label for="sendAmount">¿Cuánta plata vas a enviar?</label>
               <input type="number" id="sendAmount" min="100" step="100" placeholder="0" required />
               <div class="quick-amounts" data-target="sendAmount">
                 <button type="button" data-val="10000">$10.000</button>
@@ -261,17 +261,17 @@
             </div>
 
             <div class="form-group">
-              <label for="sendNote">Mensaje o nota (opcional)</label>
+              <label for="sendNote">Mensaje (opcional)</label>
               <input type="text" id="sendNote" maxlength="60" placeholder="Ej: Almuerzo, cuota, regalo..." />
             </div>
 
             <label class="checkbox-row">
               <input type="checkbox" id="sendSaveFavorite" />
-              <span>Guardar contacto en favoritos</span>
+              <span>Guardar en favoritos</span>
             </label>
 
             <p id="sendError" class="error-msg"></p>
-            <button type="submit" class="btn-primary">Continuar</button>
+            <button type="submit" class="btn-primary">Enviar</button>
           </form>
         </div>
       </section>
@@ -281,11 +281,11 @@
         <div class="view-topbar">
           <button type="button" class="back-btn" data-nav="home">←</button>
           <h2>Recibir plata</h2>
-          <span class="pill-tag">QR Local</span>
+          <span class="pill-tag">Código QR</span>
         </div>
 
         <div class="card-box center-box">
-          <span class="badge-sim">QR DE DEMOSTRACIÓN</span>
+          <span class="badge-sim">TU CÓDIGO QR</span>
           <h3 id="receiveUserName">Martin Romero</h3>
           <div class="copy-pill">
             <span id="receivePhoneText">300 000 0000</span>
@@ -294,18 +294,18 @@
           <div class="qr-frame">
             <canvas id="receiveQrCanvas" width="190" height="190"></canvas>
           </div>
-          <p class="muted-small">QR de demostración: no recibe pagos reales. Puedes probar el flujo desde el formulario.</p>
+          <p class="muted-small">Muestra o comparte este código QR para que te envíen plata a tu MonApp.</p>
         </div>
 
         <div class="card-box">
-          <h3>Registrar ingreso de prueba</h3>
+          <h3>Pedir o registrar ingreso</h3>
           <form id="receiveForm" class="form-stack" novalidate>
             <div class="form-group">
-              <label for="receiveSender">Nombre del remitente</label>
+              <label for="receiveSender">Nombre de quien envía</label>
               <input type="text" id="receiveSender" placeholder="Ej: Laura Méndez" required />
             </div>
             <div class="form-group">
-              <label for="receiveAmount">Monto a recibir (COP)</label>
+              <label for="receiveAmount">¿Cuánta plata?</label>
               <input type="number" id="receiveAmount" min="100" step="100" placeholder="50000" required />
               <div class="quick-amounts" data-target="receiveAmount">
                 <button type="button" data-val="20000">$20.000</button>
@@ -315,11 +315,11 @@
               </div>
             </div>
             <div class="form-group">
-              <label for="receiveConcept">Concepto (opcional)</label>
+              <label for="receiveConcept">Mensaje (opcional)</label>
               <input type="text" id="receiveConcept" placeholder="Ej: Pago de diseño" />
             </div>
             <p id="receiveError" class="error-msg"></p>
-            <button type="submit" class="btn-primary">Registrar ingreso de prueba</button>
+            <button type="submit" class="btn-primary">Confirmar ingreso</button>
           </form>
         </div>
       </section>
@@ -329,22 +329,22 @@
         <div class="view-topbar">
           <button type="button" class="back-btn" data-nav="home">←</button>
           <h2>Sacar plata</h2>
-          <span class="pill-tag">Retiro</span>
+          <span class="pill-tag">Cajero y corresponsal</span>
         </div>
 
         <div class="card-box">
           <form id="withdrawForm" class="form-stack" novalidate>
             <div class="form-group">
-              <label for="withdrawPoint">Punto de retiro</label>
+              <label for="withdrawPoint">¿Dónde vas a sacar?</label>
               <select id="withdrawPoint">
-                <option value="Bancolombia">Bancolombia</option>
-                <option value="Davivienda">Davivienda</option>
-                <option value="Corresponsal MonApp">Corresponsa MonApp</option>
+                <option value="Bancolombia">Cajero Bancolombia</option>
+                <option value="Davivienda">Cajero Davivienda</option>
+                <option value="Corresponsal MonApp">Corresponsal MonApp</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="withdrawAmount">Monto a retirar (múltiplos de $10.000)</label>
+              <label for="withdrawAmount">¿Cuánta plata vas a sacar?</label>
               <input type="number" id="withdrawAmount" min="10000" step="10000" placeholder="50000" required />
               <div class="quick-amounts" data-target="withdrawAmount">
                 <button type="button" data-val="20000">$20.000</button>
@@ -355,17 +355,17 @@
             </div>
 
             <div class="info-callout">
-              <strong>Retiro de demostración:</strong>
-              <p>Al continuar se mostrará un código de prueba. No permite retirar dinero real.</p>
+              <strong>Clave de retiro</strong>
+              <p>Genera una clave de 6 dígitos para retirar en cajeros o corresponsales autorizados.</p>
             </div>
 
             <p id="withdrawError" class="error-msg"></p>
-            <button type="submit" class="btn-primary">Generar código de prueba</button>
+            <button type="submit" class="btn-primary">Generar clave de retiro</button>
           </form>
         </div>
 
         <div id="withdrawCodeBox" class="card-box hidden">
-          <span class="badge-sim">Este código vence en 30 min</span>
+          <span class="badge-sim">Válida por 30 minutos</span>
           <div class="otp-display" id="withdrawOtpCode">000 000</div>
           <p class="muted-small" id="withdrawOtpMeta">Punto: Cajero Red • Monto: $0</p>
         </div>
@@ -375,14 +375,14 @@
       <section id="view-topup" class="view">
         <div class="view-topbar">
           <button type="button" class="back-btn" data-nav="home">←</button>
-          <h2>Recargas celular</h2>
+          <h2>Recargar cel</h2>
           <span class="pill-tag">Operadores</span>
         </div>
 
         <div class="card-box">
           <form id="topupForm" class="form-stack" novalidate>
             <div class="form-group">
-              <label>Elige tu operador</label>
+              <label>Elige el operador</label>
               <div class="operator-grid" id="operatorGrid">
                 <button type="button" class="op-btn active" data-op="Claro Sim">Claro</button>
                 <button type="button" class="op-btn" data-op="Movistar Sim">Movistar</button>
@@ -393,12 +393,12 @@
             </div>
 
             <div class="form-group">
-              <label for="topupPhone">Número de celular (10 dígitos)</label>
+              <label for="topupPhone">Número de celular</label>
               <input type="tel" id="topupPhone" maxlength="10" placeholder="3001234567" required />
             </div>
 
             <div class="form-group">
-              <label for="topupAmount">Valor de la recarga (COP)</label>
+              <label for="topupAmount">¿De cuánto es la recarga?</label>
               <input type="number" id="topupAmount" min="1000" step="1000" value="10000" required />
               <div class="quick-amounts" data-target="topupAmount">
                 <button type="button" data-val="5000">$5.000</button>
@@ -409,7 +409,7 @@
             </div>
 
             <p id="topupError" class="error-msg"></p>
-            <button type="submit" class="btn-primary">Continuar con recarga</button>
+            <button type="submit" class="btn-primary">Recargar</button>
           </form>
         </div>
       </section>
@@ -418,13 +418,13 @@
       <section id="view-pay" class="view">
         <div class="view-topbar">
           <button type="button" class="back-btn" data-nav="home">←</button>
-          <h2>Servicios públicos</h2>
+          <h2>Pagar</h2>
           <span class="pill-tag">Comercios y QR</span>
         </div>
 
         <div class="tabs-row" id="payModeTabs">
-          <button type="button" class="tab-btn active" data-mode="comercio">Servicio</button>
-          <button type="button" class="tab-btn" data-mode="qr">QR</button>
+          <button type="button" class="tab-btn active" data-mode="comercio">Comercio</button>
+          <button type="button" class="tab-btn" data-mode="qr">Código QR</button>
           <button type="button" class="tab-btn" data-mode="contacto">Contacto</button>
         </div>
 
@@ -432,29 +432,29 @@
           <div id="payQrSimulator" class="qr-scan-box hidden">
             <div class="scanner-frame">
               <div class="scan-line"></div>
-              <span>Escanea el código QR</span>
+              <span>Apunta al código QR del comercio</span>
             </div>
-            <button type="button" id="btnSimulateScanQr" class="btn-secondary">Probar escaneo de QR</button>
+            <button type="button" id="btnSimulateScanQr" class="btn-secondary">Leer código QR</button>
           </div>
 
           <form id="payForm" class="form-stack" novalidate>
             <div class="form-group">
               <label for="payTargetName" id="payTargetLabel">Nombre del comercio</label>
-              <input type="text" id="payTargetName" placeholder="Ej: Supermercado El Ahorro Demo" required />
+              <input type="text" id="payTargetName" placeholder="Ej: Supermercado El Ahorro" required />
             </div>
 
             <div class="form-group">
-              <label for="payReference">Referencia / Factura</label>
+              <label for="payReference">Referencia o código</label>
               <input type="text" id="payReference" placeholder="Ej: FAC-884920" required />
             </div>
 
             <div class="form-group">
-              <label for="payAmount">Valor a pagar (COP)</label>
+              <label for="payAmount">¿Cuánto vas a pagar?</label>
               <input type="number" id="payAmount" min="100" step="100" placeholder="35000" required />
             </div>
 
             <p id="payError" class="error-msg"></p>
-            <button type="submit" class="btn-primary">Confirmar pago</button>
+            <button type="submit" class="btn-primary">Pagar</button>
           </form>
         </div>
       </section>
@@ -464,11 +464,11 @@
         <div class="view-topbar">
           <button type="button" class="back-btn" data-nav="home">←</button>
           <h2>Bolsillos</h2>
-          <button type="button" class="btn-small" id="btnOpenNewPocket">+ Crear</button>
+          <button type="button" class="btn-small" id="btnOpenNewPocket">+ Crear bolsillo</button>
         </div>
 
         <div class="summary-strip">
-          <span>Total guardado en bolsillos:</span>
+          <span>Total en tus bolsillos:</span>
           <strong id="pocketsBannerTotal">$ 0</strong>
         </div>
 
@@ -479,230 +479,56 @@
       <section id="view-services" class="view">
         <div class="view-topbar">
           <button type="button" class="back-btn" data-nav="home">←</button>
-          <h2>Servicios públicos</h2>
-          <span class="pill-tag">Facturas</span>
+          <h2>Pagar facturas</h2>
+          <span class="pill-tag">Servicios públicos</span>
         </div>
 
         <div class="services-grid" id="servicesGrid">
           <button type="button" class="service-tile" data-service="Agua">
             <span class="srv-icon">💧</span>
             <strong>Agua</strong>
-            <small>Servicio de demostración</small>
+            <small>Acueducto</small>
           </button>
           <button type="button" class="service-tile" data-service="Energía">
             <span class="srv-icon">⚡</span>
             <strong>Energía</strong>
-            <small>Servicio de demostración</small>
+            <small>Luz eléctrica</small>
           </button>
           <button type="button" class="service-tile" data-service="Gas">
             <span class="srv-icon">🔥</span>
             <strong>Gas</strong>
-            <small>Servicio de demostración</small>
+            <small>Gas natural</small>
           </button>
           <button type="button" class="service-tile" data-service="Internet">
             <span class="srv-icon">🌐</span>
             <strong>Internet</strong>
-            <small>Servicio de demostración</small>
+            <small>Hogar y fibra</small>
           </button>
           <button type="button" class="service-tile" data-service="Telefonía">
             <span class="srv-icon">📞</span>
             <strong>Telefonía</strong>
-            <small>Servicio de demostración</small>
+            <small>Planes y líneas</small>
           </button>
           <button type="button" class="service-tile" data-service="Televisión">
             <span class="srv-icon">📺</span>
             <strong>Televisión</strong>
-            <small>Servicio de demostración</small>
+            <small>TV por suscripción</small>
           </button>
           <button type="button" class="service-tile" data-service="Otros servicios">
             <span class="srv-icon">🧾</span>
             <strong>Otros</strong>
-            <small>Administración / Imp.</small>
+            <small>Administración / Impuestos</small>
           </button>
         </div>
 
         <div class="card-box" id="serviceFormCard">
-          <h3 id="selectedServiceTitle">Pagar servicio: Agua</h3>
+          <h3 id="selectedServiceTitle">Pagar factura: Agua</h3>
           <form id="servicePayForm" class="form-stack" novalidate>
             <input type="hidden" id="serviceCategoryInput" value="Agua" />
             <div class="form-group">
-              <label for="serviceRef">Número de referencia o contrato</label>
+              <label for="serviceRef">Referencia de pago o convenio</label>
               <input type="text" id="serviceRef" placeholder="Ej: 90128374" required />
             </div>
             <div class="form-group">
-              <label for="serviceAmount">Valor factura (COP)</label>
-              <input type="number" id="serviceAmount" min="1000" step="100" placeholder="65000" required />
-            </div>
-            <p id="serviceError" class="error-msg"></p>
-            <button type="submit" class="btn-primary">Pagar factura</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- VISTA 9: MOVIMIENTOS / HISTORIAL -->
-      <section id="view-history" class="view">
-        <div class="view-topbar">
-          <button type="button" class="back-btn" data-nav="home">←</button>
-          <h2>Movimientos</h2>
-          <button type="button" class="btn-small" id="btnExportCsv">CSV</button>
-        </div>
-
-        <div class="filters-box">
-          <input type="search" id="historySearch" placeholder="Buscar por nombre, nota o referencia..." />
-          <div class="filter-row">
-            <select id="historyTypeFilter">
-              <option value="all">Todos los tipos</option>
-              <option value="ingreso">Ingresos (+)</option>
-              <option value="egreso">Egresos (-)</option>
-            </select>
-            <select id="historyDateFilter">
-              <option value="all">Todas las fechas</option>
-              <option value="today">Hoy</option>
-              <option value="7days">Últimos 7 días</option>
-              <option value="30days">Últimos 30 días</option>
-              <option value="30days">Mes anterior</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="tx-list" id="fullHistoryList"></div>
-      </section>
-
-      <!-- VISTA 10: TARJETAS Y OPCIONES / PERFIL -->
-      <section id="view-profile" class="view">
-        <div class="view-topbar">
-          <button type="button" class="back-btn" data-nav="home">←</button>
-          <h2>Tu perfil y ajustes</h2>
-          <span class="pill-tag">Config</span>
-        </div>
-
-        <!-- Tarjeta visual de demostración -->
-        <div class="virtual-card">
-          <div class="vcard-top">
-            <span>Tarjeta MonApp (demostración)</span>
-          </div>
-          <div class="vcard-number" id="virtualCardNumber">4532 •••• •••• 8910</div>
-          <div class="vcard-bottom">
-            <div>
-              <small>TITULAR</small>
-              <strong id="virtualCardHolder">MARTIN ROMERO</strong>
-            </div>
-            <div>
-              <small>EXPIRA</small>
-              <strong>12/29</strong>
-            </div>
-            <button type="button" id="btnToggleCardDetails" class="btn-small">Ver datos</button>
-          </div>
-        </div>
-
-        <!-- Datos de usuario -->
-        <div class="card-box">
-          <h3>Datos del usuario</h3>
-          <form id="profileForm" class="form-stack">
-            <div class="form-group">
-              <label for="cfgUserName">Nombre completo</label>
-              <input type="text" id="cfgUserName" required />
-            </div>
-            <div class="form-group">
-              <label for="cfgUserPhone">Número de celular</label>
-              <input type="tel" id="cfgUserPhone" maxlength="10" required />
-            </div>
-            <div class="form-group">
-              <label for="cfgInitialBalance">Saldo inicial configurable (COP)</label>
-              <input type="number" id="cfgInitialBalance" min="0" step="1000" required />
-            </div>
-            <button type="submit" class="btn-primary">Guardar datos</button>
-          </form>
-        </div>
-
-        <!-- Seguridad local de demostración -->
-        <div class="card-box">
-          <h3>Seguridad y privacidad</h3>
-          <form id="pinChangeForm" class="form-stack">
-            <div class="form-group">
-              <label for="cfgNewPin">Nuevo PIN (4 dígitos)</label>
-              <input type="password" id="cfgNewPin" maxlength="4" pattern="[0-9]{4}" placeholder="Ej: 1234" required />
-            </div>
-            <button type="submit" class="btn-secondary">Cambiar PIN</button>
-          </form>
-
-          <div class="toggle-list">
-            <label class="switch-row">
-              <span>Ocultar saldo al iniciar</span>
-              <input type="checkbox" id="cfgHideOnStart" />
-            </label>
-            <label class="switch-row">
-              <span>Notificaciones internas</span>
-              <input type="checkbox" id="cfgEnableNotifs" checked />
-            </label>
-            <label class="switch-row">
-              <span>Modo oscuro</span>
-              <input type="checkbox" id="cfgDarkMode" />
-            </label>
-          </div>
-        </div>
-
-        <!-- Ayuda y reinicio -->
-        <div class="card-box">
-          <h3>Centro de ayuda</h3>
-          <p class="muted-small">MonApp es una billetera digital de demostración para practicar la gestión de saldos y movimientos locales. No está conectada a bancos ni procesa dinero real.</p>
-          <div class="btn-group-col">
-            <button type="button" id="btnHelpModal" class="btn-secondary">Guía rápida de MonApp</button>
-            <button type="button" id="btnResetSimulation" class="btn-warning">Restablecer datos de demostración</button>
-            <button type="button" id="btnWipeAllData" class="btn-danger">Borrar todos los datos locales</button>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Barra de navegación inferior -->
-    <nav class="bottom-nav" aria-label="Navegación principal">
-      <button type="button" class="nav-btn active" data-nav="home">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
-        <span>Inicio</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-nav="history">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-        </svg>
-        <span>Movimientos</span>
-      </button>
-
-      <button type="button" class="nav-btn nav-center-action" data-nav="send" aria-label="Enviar plata">
-        <div class="center-fab">$</div>
-        <span>Enviar</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-nav="pockets">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
-          <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
-        </svg>
-        <span>Bolsillos</span>
-      </button>
-
-      <button type="button" class="nav-btn" data-nav="profile">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-        <span>Más</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- MODAL GENÉRICO (Confirmación, Comprobante, Bolsillos, Detalles, Notificaciones) -->
-  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-sheet" id="modalContent"></div>
-  </div>
-
-  <!-- NOTIFICACIÓN INTERNA FLOTANTE (TOAST) -->
-  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-
-  <script src="script.js"></script>
-</body>
-</html>
+              <label for="serviceAmount">Valor a pagar</label>
+              <input
