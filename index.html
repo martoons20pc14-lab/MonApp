@@ -6,16 +6,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MonApp — Billetera Digital (Simulador Educativo)</title>
+  <title>MonApp — Usa tu dinero sin cuota de manejo desde tu celu</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Aviso permanente discreto -->
-  <div class="sim-banner" role="status">
-    <span>SIMULACIÓN — DINERO FICTICIO</span>
-    <span class="sim-tag">ENTORNO EDUCATIVO</span>
-  </div>
-
   <!-- Pantalla de bienvenida / bloqueo por PIN -->
   <section id="lockScreen" class="lock-screen">
     <div class="lock-card">
@@ -23,14 +17,14 @@
         <div class="brand-logo">M</div>
         <div>
           <h1>MonApp</h1>
-          <p class="muted-text">Billetera digital • Simulador</p>
+          <p class="muted-text">Billetera digital</p>
         </div>
       </div>
 
       <div class="lock-user-box">
-        <span class="badge-sim">DEMO OFFLINE</span>
-        <h2 id="lockGreeting">Hola, Martin</h2>
-        <p class="muted-text">Ingresa tu PIN ficticio de 4 dígitos para entrar</p>
+        <span class="badge-sim">DINERO DIGITAL</span>
+        <h2 id="lockGreeting">Hola, Usuario</h2>
+        <p class="muted-text">Escribe tu clave</p>
       </div>
 
       <div class="pin-dots" id="pinDots" aria-label="PIN ingresado">
@@ -108,7 +102,7 @@
                 </button>
               </div>
             </div>
-            <span class="card-chip">SIMULADOR</span>
+            <span class="card-chip">OFFLINE</span>
           </div>
 
           <div class="balance-card-bottom">
@@ -117,7 +111,7 @@
               <strong id="pocketsTotalDisplay">$ 0</strong>
             </div>
             <div class="sub-balance">
-              <span>Cuenta ficticia:</span>
+              <span>Cuenta</span>
               <strong id="cardPhoneDisplay">300 000 0000</strong>
             </div>
           </div>
@@ -126,7 +120,7 @@
         <!-- Accesos rápidos (8 requeridos) -->
         <div class="section-header">
           <h3>Accesos rápidos</h3>
-          <span class="muted-small">Operaciones ficticias</span>
+          <span class="muted-small">Operaciones</span>
         </div>
 
         <div class="quick-grid">
@@ -238,7 +232,6 @@
         <div class="view-topbar">
           <button type="button" class="back-btn" data-nav="home">←</button>
           <h2>Enviar plata</h2>
-          <span class="pill-tag">Ficticio</span>
         </div>
 
         <div class="card-box">
@@ -247,7 +240,7 @@
 
           <form id="sendForm" class="form-stack" novalidate>
             <div class="form-group">
-              <label for="sendPhone">Número de celular ficticio (10 dígitos)</label>
+              <label for="sendPhone">Número de celular (10 dígitos)</label>
               <input type="tel" id="sendPhone" maxlength="10" placeholder="Ej: 3100001122" required />
             </div>
 
@@ -292,7 +285,7 @@
         </div>
 
         <div class="card-box center-box">
-          <span class="badge-sim">CÓDIGO QR DE SIMULACIÓN</span>
+          <span class="badge-sim">CÓDIGO QR</span>
           <h3 id="receiveUserName">Martin Romero</h3>
           <div class="copy-pill">
             <span id="receivePhoneText">300 000 0000</span>
@@ -300,16 +293,15 @@
           </div>
           <div class="qr-frame">
             <canvas id="receiveQrCanvas" width="190" height="190"></canvas>
-            <small class="qr-watermark">SIMULACIÓN • MONAPP</small>
           </div>
-          <p class="muted-small">Muestra este QR ficticio o usa el formulario inferior para simular un ingreso.</p>
+          <p class="muted-small">Muestra este QR o usa el formulario inferior para el ingreso.</p>
         </div>
 
         <div class="card-box">
-          <h3>Simular ingreso de dinero</h3>
+          <h3>Ingresar dinero</h3>
           <form id="receiveForm" class="form-stack" novalidate>
             <div class="form-group">
-              <label for="receiveSender">Nombre del remitente ficticio</label>
+              <label for="receiveSender">Nombre del remitente</label>
               <input type="text" id="receiveSender" placeholder="Ej: Laura Méndez" required />
             </div>
             <div class="form-group">
@@ -327,7 +319,7 @@
               <input type="text" id="receiveConcept" placeholder="Ej: Pago de diseño" />
             </div>
             <p id="receiveError" class="error-msg"></p>
-            <button type="submit" class="btn-primary">Recibir dinero ficticio</button>
+            <button type="submit" class="btn-primary">Recibir dinero</button>
           </form>
         </div>
       </section>
@@ -343,11 +335,11 @@
         <div class="card-box">
           <form id="withdrawForm" class="form-stack" novalidate>
             <div class="form-group">
-              <label for="withdrawPoint">Punto de retiro ficticio</label>
+              <label for="withdrawPoint">Punto de retiro</label>
               <select id="withdrawPoint">
-                <option value="Cajero Red Simulada">Cajero Red Simulada (Sin costo)</option>
-                <option value="Corresponsal Punto Express">Corresponsal Punto Express</option>
-                <option value="Cajero Centro Comercial Demo">Cajero Centro Comercial Demo</option>
+                <option value="Bancolombia">Bancolombia</option>
+                <option value="Davivienda">Davivienda</option>
+                <option value="Corresponsal MonApp">Corresponsa MonApp</option>
               </select>
             </div>
 
@@ -363,8 +355,8 @@
             </div>
 
             <div class="info-callout">
-              <strong>Instrucciones de simulación:</strong>
-              <p>Al confirmar se generará un código ficticio de 6 dígitos válido dentro de este simulador.</p>
+              <strong>Instrucciones de retiro:</strong>
+              <p>Al confirmar se generará tu codigo para sacar plata</p>
             </div>
 
             <p id="withdrawError" class="error-msg"></p>
@@ -373,9 +365,9 @@
         </div>
 
         <div id="withdrawCodeBox" class="card-box hidden">
-          <span class="badge-sim">CÓDIGO DE RETIRO SIMULADO</span>
+          <span class="badge-sim">Este código vence en 30 min</span>
           <div class="otp-display" id="withdrawOtpCode">000 000</div>
-          <p class="muted-small" id="withdrawOtpMeta">Punto: Cajero Red Simulada • Monto: $0</p>
+          <p class="muted-small" id="withdrawOtpMeta">Punto: Cajero Red • Monto: $0</p>
         </div>
       </section>
 
@@ -390,12 +382,13 @@
         <div class="card-box">
           <form id="topupForm" class="form-stack" novalidate>
             <div class="form-group">
-              <label>Selecciona operador ficticio</label>
+              <label>Elige tu operador</label>
               <div class="operator-grid" id="operatorGrid">
                 <button type="button" class="op-btn active" data-op="Claro Sim">Claro</button>
                 <button type="button" class="op-btn" data-op="Movistar Sim">Movistar</button>
                 <button type="button" class="op-btn" data-op="Tigo Sim">Tigo</button>
                 <button type="button" class="op-btn" data-op="WOM Sim">WOM</button>
+                <button type="button" class="op-btn" data-op="Virgin Mobile SIM">Virgin Mobile</button>
               </div>
             </div>
 
@@ -425,13 +418,13 @@
       <section id="view-pay" class="view">
         <div class="view-topbar">
           <button type="button" class="back-btn" data-nav="home">←</button>
-          <h2>Pagos</h2>
+          <h2>Servicios públicos</h2>
           <span class="pill-tag">Comercios y QR</span>
         </div>
 
         <div class="tabs-row" id="payModeTabs">
-          <button type="button" class="tab-btn active" data-mode="comercio">Comercio</button>
-          <button type="button" class="tab-btn" data-mode="qr">QR Ficticio</button>
+          <button type="button" class="tab-btn active" data-mode="comercio">Servicio</button>
+          <button type="button" class="tab-btn" data-mode="qr">QR</button>
           <button type="button" class="tab-btn" data-mode="contacto">Contacto</button>
         </div>
 
@@ -439,19 +432,19 @@
           <div id="payQrSimulator" class="qr-scan-box hidden">
             <div class="scanner-frame">
               <div class="scan-line"></div>
-              <span>LECTOR QR SIMULADO</span>
+              <span>Escanea el código QR</span>
             </div>
             <button type="button" id="btnSimulateScanQr" class="btn-secondary">Simular escaneo de comercio</button>
           </div>
 
           <form id="payForm" class="form-stack" novalidate>
             <div class="form-group">
-              <label for="payTargetName" id="payTargetLabel">Nombre del comercio ficticio</label>
+              <label for="payTargetName" id="payTargetLabel">Nombre del comercio</label>
               <input type="text" id="payTargetName" placeholder="Ej: Supermercado El Ahorro Demo" required />
             </div>
 
             <div class="form-group">
-              <label for="payReference">Referencia / Factura ficticia</label>
+              <label for="payReference">Referencia / Factura</label>
               <input type="text" id="payReference" placeholder="Ej: FAC-884920" required />
             </div>
 
@@ -533,7 +526,7 @@
           <form id="servicePayForm" class="form-stack" novalidate>
             <input type="hidden" id="serviceCategoryInput" value="Agua" />
             <div class="form-group">
-              <label for="serviceRef">Número de referencia o contrato ficticio</label>
+              <label for="serviceRef">Número de referencia o contrato</label>
               <input type="text" id="serviceRef" placeholder="Ej: 90128374" required />
             </div>
             <div class="form-group">
@@ -541,7 +534,7 @@
               <input type="number" id="serviceAmount" min="1000" step="100" placeholder="65000" required />
             </div>
             <p id="serviceError" class="error-msg"></p>
-            <button type="submit" class="btn-primary">Pagar factura ficticia</button>
+            <button type="submit" class="btn-primary">Pagar factura</button>
           </form>
         </div>
       </section>
@@ -567,6 +560,7 @@
               <option value="today">Hoy</option>
               <option value="7days">Últimos 7 días</option>
               <option value="30days">Últimos 30 días</option>
+              <option value="30days">Mes anterior</option>
             </select>
           </div>
         </div>
@@ -585,8 +579,7 @@
         <!-- Tarjeta Virtual Simulada -->
         <div class="virtual-card">
           <div class="vcard-top">
-            <span>Tarjeta Virtual MonApp</span>
-            <span class="badge-sim">FICTICIA</span>
+            <span>Tarjeta Virtual MonApp</span>>
           </div>
           <div class="vcard-number" id="virtualCardNumber">4532 •••• •••• 8910</div>
           <div class="vcard-bottom">
@@ -604,14 +597,14 @@
 
         <!-- Datos de usuario -->
         <div class="card-box">
-          <h3>Datos del usuario simulado</h3>
+          <h3>Datos del usuario</h3>
           <form id="profileForm" class="form-stack">
             <div class="form-group">
               <label for="cfgUserName">Nombre completo</label>
               <input type="text" id="cfgUserName" required />
             </div>
             <div class="form-group">
-              <label for="cfgUserPhone">Número de celular ficticio</label>
+              <label for="cfgUserPhone">Número de celular</label>
               <input type="tel" id="cfgUserPhone" maxlength="10" required />
             </div>
             <div class="form-group">
@@ -624,10 +617,10 @@
 
         <!-- Seguridad simulada -->
         <div class="card-box">
-          <h3>Seguridad simulada y privacidad</h3>
+          <h3>Seguridad y privacidad</h3>
           <form id="pinChangeForm" class="form-stack">
             <div class="form-group">
-              <label for="cfgNewPin">Nuevo PIN ficticio (4 dígitos)</label>
+              <label for="cfgNewPin">Nuevo PIN (4 dígitos)</label>
               <input type="password" id="cfgNewPin" maxlength="4" pattern="[0-9]{4}" placeholder="Ej: 1234" required />
             </div>
             <button type="submit" class="btn-secondary">Cambiar PIN</button>
@@ -651,11 +644,11 @@
 
         <!-- Ayuda y reinicio -->
         <div class="card-box">
-          <h3>Centro de ayuda y simulación</h3>
-          <p class="muted-small">MonApp es una aplicación web educativa sin conexión bancaria real. Todos los saldos y comprobantes son ficticios.</p>
+          <h3>Centro de ayuda</h3>
+          <p class="muted-small">MonApp es una aplicación de servicio de billetera digital, controla tu saldo y tus ingresos por medio de esta aplicación.</p>
           <div class="btn-group-col">
-            <button type="button" id="btnHelpModal" class="btn-secondary">Guía rápida del simulador</button>
-            <button type="button" id="btnResetSimulation" class="btn-warning">Reiniciar simulación (valores iniciales)</button>
+            <button type="button" id="btnHelpModal" class="btn-secondary">Guía rápida del billetera</button>
+            <button type="button" id="btnResetSimulation" class="btn-warning">Reiniciar billetera (valores iniciales)</button>
             <button type="button" id="btnWipeAllData" class="btn-danger">Borrar todos los datos locales</button>
           </div>
         </div>
