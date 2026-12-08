@@ -4,7 +4,7 @@
  * Sin conexión bancaria ni transacciones reales.
  */
 
-const STORAGE_KEY = "monapp_sim_state_v2";
+const STORAGE_KEY = "monapp_sim_state_v3";
 
 const DEFAULT_STATE = {
   user: {
@@ -48,7 +48,7 @@ function createSeedTransactions(initialBal) {
       id: "TX-SIM-1003",
       type: "egreso",
       category: "Pago Comercio",
-      title: "Café Central Demo",
+      title: "Café Central",
       target: "3009998877",
       reference: "FAC-1029",
       note: "Desayuno",
