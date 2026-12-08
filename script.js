@@ -3,7 +3,7 @@
  * Almacenamiento local en navegador (HTML/CSS/JS Vanilla + localStorage).
  */
 
-const STORAGE_KEY = "monapp_sim_state_v4";
+const STORAGE_KEY = "monapp_sim_state_v5";
 
 const DEFAULT_STATE = {
   user: {
